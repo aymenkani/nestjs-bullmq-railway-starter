@@ -25,7 +25,27 @@ export class DatabaseService implements OnModuleInit, OnApplicationShutdown {
   }
 
   async onModuleInit(): Promise<void> {
-    await this.ensureSchema();
+    await this.ensureSchemaWithRetry();
+  }
+
+  private async ensureSchemaWithRetry(maxAttempts = 15): Promise<void> {
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        await this.ensureSchema();
+        return;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        if (attempt === maxAttempts) {
+          this.logger.error(`PostgreSQL initialization failed after ${maxAttempts} attempts: ${message}`);
+          throw err;
+        }
+        const delayMs = Math.min(1000 * attempt, 3000);
+        this.logger.warn(
+          `PostgreSQL not ready (attempt ${attempt}/${maxAttempts}): ${message}. Retrying in ${delayMs}ms...`,
+        );
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+    }
   }
 
   private async ensureSchema(): Promise<void> {

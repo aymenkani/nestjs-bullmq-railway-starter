@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { desc, eq } from 'drizzle-orm';
 import { DatabaseService } from '../database/database.service';
 import { JobRun, jobRuns } from '../database/schema';
@@ -10,6 +10,8 @@ import { ListJobsQueryDto } from './dto/list-jobs.dto';
 
 @Injectable()
 export class JobsService {
+  private readonly logger = new Logger(JobsService.name);
+
   constructor(
     private readonly database: DatabaseService,
     private readonly queueService: QueueService,
@@ -31,33 +33,43 @@ export class JobsService {
     }
 
     const jobRunId = crypto.randomUUID();
-    const bullJob = await this.queueService.tasksQueue.add(
-      dto.type,
-      {
-        jobRunId,
-        type: dto.type,
-        data: dto.data,
-      },
-      {
-        jobId: jobRunId,
-        delay: dto.delayMs ?? 0,
-        ...(dto.attempts ? { attempts: dto.attempts } : {}),
-      },
-    );
 
+    // Persist audit row BEFORE enqueueing so a fast worker never races ahead of the INSERT
     const [created] = await this.database.db
       .insert(jobRuns)
       .values({
         id: jobRunId,
         queueName: TASKS_QUEUE,
         jobName: dto.type,
-        bullJobId: String(bullJob.id ?? jobRunId),
+        bullJobId: jobRunId,
         idempotencyKey: cleanKey,
         status: 'queued',
         attempts: 0,
         payload: dto.data,
       })
       .returning();
+
+    try {
+      await this.queueService.tasksQueue.add(
+        dto.type,
+        {
+          jobRunId,
+          type: dto.type,
+          data: dto.data,
+        },
+        {
+          jobId: jobRunId,
+          delay: dto.delayMs ?? 0,
+          ...(dto.attempts ? { attempts: dto.attempts } : {}),
+        },
+      );
+    } catch (err) {
+      // Clean up orphaned queued row so the caller can safely retry with the same idempotency key
+      await this.database.db.delete(jobRuns).where(eq(jobRuns.id, jobRunId)).catch((cleanupErr) => {
+        this.logger.error(`Failed to clean up orphaned job_runs row ${jobRunId}`, cleanupErr);
+      });
+      throw err;
+    }
 
     return { job: created, replayed: false };
   }
