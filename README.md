@@ -1,5 +1,7 @@
 # NestJS 11 + BullMQ + Bull Board + PostgreSQL + Redis (Production Railway Starter)
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nestjs-11-bullmq-worker-bull-board-postg?referralCode=2psx_t)
+
 A 4-service, production-ready **NestJS 11** backend starter template engineered for 1-click deployment on **Railway**—with zero required inputs, auto-generated secrets, isolated API and background worker containers, Dead-Letter Queue (DLQ) routing, PostgreSQL job auditing via Drizzle ORM, OpenAPI Swagger docs, and a Basic-Auth-protected Bull Board dashboard.
 
 ---
@@ -55,14 +57,12 @@ APP_MODE=worker npm start
 
 ---
 
-## Build & Audit With AI Coding Agents (Claude Code, Cursor, Codex)
+## Companion Agent Skills & Production Playbooks (Claude Code, Cursor, Codex)
 
-Extending this NestJS + BullMQ stack with AI coding agents?
-
-* 🏗️ **[Autonomous Backend Architect: 15 Production Agent Skills for NestJS & Node.js ($6)](https://aymenkani.gumroad.com/l/agent-skills-nodejs-nestjs-enterprise)** — 58 technical playbooks for NestJS DI/lifecycle, BullMQ + DLQs, Prisma/Drizzle ACID transactions, Redis Lua rate limiting, circuit breakers & OpenTelemetry.
-* 🛡️ **[AI Code Auditing & Full-Stack Security: 13 Production Agent Skills ($15)](https://aymenkani.gumroad.com/l/ai-security-auditing-agent-skills)** — 39 AppSec playbooks for auditing AI-generated PRs, BOLA/IDOR, RLS, Auth/JWT, SSRF, Stripe TOCTOU, Docker & CI/CD.
-* 🚀 **[The Autonomous Engineering & Security Suite (3-in-1 — $19, $37 Value)](https://aymenkani.gumroad.com/l/autonomous-engineering-security-suite)** — All 28 Production Agent Skills + 4-Hour AI-Era Code Auditing Video Course & 12 PDFs.
-* ⚡ **Free Open-Source Pre-Ship Security Scanner:** Run `npx ai-code-audit-lite scan .` ([github.com/aymenkani/ai-code-audit-lite](https://github.com/aymenkani/ai-code-audit-lite))
+* **[Autonomous Backend Architect (15 NestJS & Node.js Agent Skills, 58 Playbooks)](https://aymenkani.gumroad.com/l/agent-skills-nodejs-nestjs-enterprise)** — Technical playbooks for NestJS DI/lifecycle, BullMQ + DLQs, Prisma/Drizzle ACID transactions, Redis Lua rate limiting, circuit breakers & OpenTelemetry.
+* **[AI Code Auditing & Full-Stack Security (13 Agent Skills, 39 Playbooks)](https://aymenkani.gumroad.com/l/ai-security-auditing-agent-skills)** — AppSec playbooks for auditing AI-generated PRs, BOLA/IDOR, RLS, Auth/JWT, SSRF, Stripe TOCTOU, Docker & CI/CD.
+* **[The Autonomous Engineering & Security Suite (28 Agent Skills + 4-Hr Code Auditing Course)](https://aymenkani.gumroad.com/l/autonomous-engineering-security-suite)** — Complete bundle with all 28 production agent skills, video walkthroughs & 12 visual PDFs.
+* **Free Open-Source Pre-Ship Security Scanner:** Run `npx ai-code-audit-lite scan .` ([github.com/aymenkani/ai-code-audit-lite](https://github.com/aymenkani/ai-code-audit-lite))
 
 ## License
 

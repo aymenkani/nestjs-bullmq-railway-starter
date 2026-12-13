@@ -30,10 +30,10 @@ Once deployed, open your public `api` Railway domain:
 - **`GET /admin/queues`** — Bull Board dashboard protected by constant-time Basic Auth (`BULL_BOARD_USER` / `BULL_BOARD_PASS` from your `api` service variables).
 - **`GET /health`** — Live PostgreSQL + Redis readiness probe and queue counters.
 
-**Extending this NestJS + BullMQ stack with Claude Code, Cursor, or Codex?**
-- [Autonomous Backend Architect: 15 Production Agent Skills for NestJS & Node.js ($6)](https://aymenkani.gumroad.com/l/agent-skills-nodejs-nestjs-enterprise) — 58 deep playbooks covering NestJS architecture, BullMQ + DLQs, Prisma/Drizzle ACID transactions, Redis Lua rate limiting, circuit breakers & OpenTelemetry.
-- [AI Code Auditing & Full-Stack Security: 13 Production Agent Skills ($15)](https://aymenkani.gumroad.com/l/ai-security-auditing-agent-skills) — 39 AppSec playbooks for auditing AI-generated PRs, BOLA/IDOR, RLS, Auth/JWT, SSRF, Stripe TOCTOU, Docker & CI/CD.
-- [The Autonomous Engineering & Security Suite (3-in-1 — $19, $37 Value)](https://aymenkani.gumroad.com/l/autonomous-engineering-security-suite) — All 28 Production Agent Skills + 4-Hour AI-Era Code Auditing Video Course & 12 Visual PDFs.
+**Companion Agent Skills & Production Playbooks (Claude Code, Cursor, Codex):**
+- [Autonomous Backend Architect (15 NestJS & Node.js Agent Skills, 58 Playbooks)](https://aymenkani.gumroad.com/l/agent-skills-nodejs-nestjs-enterprise) — Deep playbooks covering NestJS architecture, BullMQ + DLQs, Prisma/Drizzle ACID transactions, Redis Lua rate limiting, circuit breakers & OpenTelemetry.
+- [AI Code Auditing & Full-Stack Security (13 Agent Skills, 39 Playbooks)](https://aymenkani.gumroad.com/l/ai-security-auditing-agent-skills) — AppSec playbooks for auditing AI-generated PRs, BOLA/IDOR, RLS, Auth/JWT, SSRF, Stripe TOCTOU, Docker & CI/CD.
+- [The Autonomous Engineering & Security Suite (28 Agent Skills + 4-Hr Code Auditing Course)](https://aymenkani.gumroad.com/l/autonomous-engineering-security-suite) — Complete bundle with all 28 production agent skills, video walkthroughs & 12 visual PDFs.
 
 ## Why Deploy NestJS 11 + BullMQ Worker + Bull Board + PostgreSQL + Redis on Railway?
 
